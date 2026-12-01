@@ -1,74 +1,40 @@
-# 🐶 Random Dog Facts & Images
+# 🐶 ГавФакт / WoofFact — Random Dog Facts & Photos
 
-A simple web project that displays a random dog fact and sets a random dog image as the background.
+A fast, lightweight, accessible single-page web app that displays a random verified dog fact and a random dog photo. Built with pure HTML, CSS, and vanilla JavaScript.
 
 ## 🚀 Features
-- Fetches a random dog fact from [Dog API](https://dogapi.dog/)
-- Fetches a random dog image from [Random Dog API](https://random.dog/)
-- Updates the fact and image with a button click
-- Prevents fetching video files as background images
-- Disables the button while loading new data
-
-## 📸 Preview
-![Project Screenshot](./preview/web-preview2.png)
+- **Instant Fact & Photo Switching:** 42 verified dog facts stored locally (zero network delay for facts) and background preloading for the next photo from the [Dog CEO API](https://dog.ceo/dog-api/).
+- **No Repeat Facts:** Ensures the same fact never appears twice in a row.
+- **RU / EN Language Switcher:** Toggle between Russian and English with preference saved in `localStorage`.
+- **Light & Dark Themes:** Automatically matches `prefers-color-scheme` with a manual theme toggle.
+- **Copy to Clipboard:** One-click fact copying with visual confirmation.
+- **Resilient Loading & Error States:** Smooth shimmer skeleton while loading and a clean retry button if an image fails to load.
+- **Accessible & Keyboard-Friendly:** Semantic HTML, dynamic breed `alt` text parsed from image URLs, WCAG AA color contrast, `prefers-reduced-motion` support, and `Space` / `Enter` shortcuts for loading a new card.
+- **SEO & Performance Optimized:** Zero frameworks, `width`/`height` + `aspect-ratio` to prevent layout shifts, `decoding="async"`, `fetchpriority="high"`, `display=swap` Google Font (`Nunito`), Open Graph tags, and an inline SVG emoji favicon.
 
 ## 🛠️ Technologies Used
-- HTML
-- CSS
-- JavaScript (ES6+)
-- Fetch API
+- **HTML5** (Semantic markup, SEO/OG meta tags)
+- **CSS3** (Custom properties, mobile-first responsive layout, light/dark themes, animations)
+- **Vanilla JavaScript (ES6+)** (Fetch API, image preloading, `localStorage`, Clipboard API)
 
-## 📂 Installation
+## 📂 Project Structure
+- `index.html` — Page structure, metadata, and SEO tags
+- `style.css` — Theme tokens, responsive mobile-first styles, skeleton & transitions
+- `script.js` — 42 RU/EN facts, Dog CEO API integration with background preloading, i18n, theme & keyboard controls
+
+## 🎯 How to Run
 1. Clone this repository:
    ```sh
-   git clone https://github.com/your-username/random-dog-facts.git
+   git clone https://github.com/your-username/Random-dog-fact.git
    ```
 2. Navigate to the project folder:
    ```sh
-   cd random-dog-facts
+   cd Random-dog-fact
    ```
-3. Open `index.html` in your browser.
-
-## 🎯 How It Works
-1. The page automatically loads a random dog fact and image.
-2. Clicking the **"Get New Dog Fact & Image"** button fetches new data.
-3. The button is disabled and shows "Loading..." while fetching data.
-4. If a video file is received instead of an image, the request is retried.
-
-## 📝 Code Overview
-```js
-async function getFact() {
-    const res = await fetch("https://dogapi.dog/api/v2/facts");
-    const data = await res.json();
-    document.querySelector(".fact").textContent = data.data[0].attributes.body;
-}
-
-async function getImg() {
-    const res = await fetch("https://random.dog/woof.json");
-    const data = await res.json();
-    if (data.url.endsWith(".mp4") || data.url.endsWith(".webm")) return getImg();
-    document.body.style.backgroundImage = `url("${data.url}")`;
-}
-
-async function reset() {
-    const button = document.getElementById("reset");
-    button.disabled = true;
-    button.textContent = "Loading...";
-    await Promise.all([getImg(), getFact()]);
-    button.disabled = false;
-    button.textContent = "Get New Dog Fact & Image";
-}
-
-document.getElementById("reset").addEventListener("click", reset);
-reset();
-```
-
-## 🎉 Contributions
-Feel free to fork this repository and submit pull requests with improvements!
+3. Open `index.html` in your browser (or serve it with any static server).
 
 ## 📜 License
 This project is open-source and available under the [MIT License](LICENSE).
 
 ---
-🐕 Made with ❤️ for dog lovers!
-
+🐾 Made with ❤️ for dog lovers!
