@@ -1,16 +1,119 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Random-Dogs-Fact</title>
+  <title>Случайный факт о собаках — ГавФакт</title>
+  <meta name="description" content="Узнавайте удивительные факты о собаках и любуйтесь случайными фотографиями питомцев каждый день. Быстро, красиво и без лишнего шума.">
+  <meta name="theme-color" content="#B54708">
+
+  <!-- Open Graph / SEO -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Случайный факт о собаках — ГавФакт">
+  <meta property="og:description" content="Случайное фото собаки и проверенный интересный факт в один клик.">
+  <meta property="og:locale" content="ru_RU">
+
+  <!-- Emoji Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>">
+
+  <!-- Google Fonts with preconnect & display=swap -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://dog.ceo" crossorigin>
+  <link rel="preconnect" href="https://images.dog.ceo" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <button class="btn" id="reset">Reset</button>
+  <div class="bg-pattern" aria-hidden="true"></div>
 
-  <h1 class="fact">Loading...</h1>
-  
-  <script src="app.js"></script>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🐾</span>
+        <span class="brand-name" data-i18n="brand">ГавФакт</span>
+      </div>
+
+      <div class="controls-group" role="group" aria-label="Настройки">
+        <button
+          type="button"
+          id="lang-toggle"
+          class="icon-btn"
+          aria-label="Переключить язык на английский"
+          title="RU / EN"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Переключить тему"
+          title="Светлая / тёмная тема"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <article class="fact-card" aria-live="polite">
+        <div class="media-wrapper" id="media-wrapper">
+          <div class="skeleton" id="skeleton" aria-hidden="true"></div>
+
+          <img
+            id="dog-image"
+            class="dog-image is-loading"
+            src=""
+            alt="Случайная собака"
+            width="800"
+            height="600"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          >
+
+          <div class="image-error" id="image-error" hidden>
+            <p class="error-text" data-i18n="errorText">Не удалось загрузить фото собаки</p>
+            <button type="button" id="retry-btn" class="btn btn-secondary" data-i18n="retryBtn">
+              Повторить
+            </button>
+          </div>
+
+          <span class="breed-badge" id="breed-badge" hidden></span>
+        </div>
+
+        <div class="card-body">
+          <div class="fact-meta">
+            <span class="fact-label" data-i18n="factLabel">Факт о собаках</span>
+            <span class="fact-counter" id="fact-counter" aria-hidden="true"></span>
+          </div>
+
+          <h1 class="fact-text" id="fact-text">Загружаем интересный факт…</h1>
+
+          <div class="actions">
+            <button type="button" id="next-btn" class="btn btn-primary">
+              <span class="btn-icon" aria-hidden="true">✨</span>
+              <span data-i18n="nextBtn">Новый факт</span>
+            </button>
+
+            <button type="button" id="copy-btn" class="btn btn-secondary">
+              <span class="btn-icon" aria-hidden="true">📋</span>
+              <span id="copy-label" data-i18n="copyBtn">Скопировать факт</span>
+            </button>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      <p class="hint" data-i18n="keyboardHint">
+        Подсказка: нажмите <kbd>Space</kbd> или <kbd>Enter</kbd> для нового факта
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
